@@ -3,18 +3,18 @@ requires = ["setuptools>=61.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "avtomatika-bot-cli"
-version = "1.0.0a1"
-description = "CLI client for managing bots via Avtomatika Bot Runner"
+name = "tg-runner-cli"
+version = "1.0.0"
+description = "CLI for managing Telegram bots via TG Runner"
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.10"
 authors = [
-    {name = "Avtomatika Team"}
+    {name = "TimaxLacs", email = "timaxlacs@github.com"}
 ]
-keywords = ["telegram", "bot", "cli", "avtomatika"]
+keywords = ["telegram", "bot", "cli", "docker", "runner"]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
@@ -22,6 +22,7 @@ classifiers = [
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Environment :: Console",
+    "Topic :: Communications :: Chat",
 ]
 
 dependencies = [
@@ -29,8 +30,13 @@ dependencies = [
     "rich>=13.0.0",
 ]
 
+[project.urls]
+Homepage = "https://github.com/TimaxLacs/tg-runner-cli"
+Repository = "https://github.com/TimaxLacs/tg-runner-cli"
+Issues = "https://github.com/TimaxLacs/tg-runner-cli/issues"
+
 [project.scripts]
-avtomatika-bot = "avtomatika_bot_cli.cli:main"
+tg-runner = "tg_runner_cli.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

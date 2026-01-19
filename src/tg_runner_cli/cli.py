@@ -724,20 +724,19 @@ def main():
   %(prog)s list
 
 Переменные окружения:
-  AVTOMATIKA_URL     URL оркестратора (по умолчанию: http://localhost:8000)
-  AVTOMATIKA_TOKEN   Токен авторизации
-  DEBUG              Показывать отладочную информацию
+  TG_RUNNER_URL      URL оркестратора (по умолчанию: http://localhost:8000)
+  TG_RUNNER_TOKEN    Токен авторизации
         """
     )
     
     parser.add_argument(
         "--url", 
-        default=os.environ.get("AVTOMATIKA_URL", "http://localhost:8000"),
+        default=os.environ.get("TG_RUNNER_URL", "http://localhost:8000"),
         help="URL оркестратора"
     )
     parser.add_argument(
         "--token",
-        default=os.environ.get("AVTOMATIKA_TOKEN"),
+        default=os.environ.get("TG_RUNNER_TOKEN"),
         help="Токен авторизации"
     )
     parser.add_argument(
@@ -814,7 +813,7 @@ def main():
     if not args.token:
         console.print(
             "[red]❌ Токен не указан.[/red]\n"
-            "[dim]Используйте --token или переменную AVTOMATIKA_TOKEN[/dim]"
+            "[dim]Используйте --token или переменную TG_RUNNER_TOKEN[/dim]"
         )
         sys.exit(1)
     
